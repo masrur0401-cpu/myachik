@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кликер: Мячики</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Roboto', sans-serif;
+    }
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      overflow: hidden;
+    }
+    #game {
+      width: 100%;
+      max-width: 480px;
+      text-align: center;
+      padding: 20px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    #ball {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ff9966, #ff5e62);
+      margin: 30px auto;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 48px;
+      color: white;
+      position: relative;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+    #ball:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(255, 99, 71, 0.3);
+    }
+    #ball.clicked {
+      animation: bounce 0.3s;
+    }
+    @keyframes bounce {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+    .particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .particle {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ff9966;
+      opacity: 0.8;
+      animation: particleFade 1s linear forwards;
+    }
+    @keyframes particleFade {
+      0% { opacity: 0.8; transform: translate(0, 0) scale(1); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0); }
+    }
+    #stats {
+      margin: 20px 0;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+    .btn {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      margin: 10px 5px;
+      cursor: pointer;
+      font-size: 14px;
+      backdrop-filter: blur(5px);
+      transition: background 0.3s;
+    }
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+    .btn:disabled {
+      background: rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.5);
+      cursor: not-allowed;
+    }
+    .upgrade-group {
+      margin: 15px 0;
+      padding: 15px;
+      background: rgba(0, 0, 0, 0.1);
+      border-radius: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div id="game">
+    <div id="stats">
+      Мячики: <span id="balls">0</span><br>
+      В секунду: <span id="perSec">0</span>
+    </div>
+    <div id="ball">🏀</div>
+    <div class="particles" id="particles"></div>
+
+    <div class="upgrade-group">
+      <h3>Усиление клика</h3>
+      <button class="btn" id="upgradePower">+1 за клик — <span id="powerCost">50</span> мячиков</button>
+      <button class="btn" id="megaClick">×2 за клик — <span id="megaCost">200</span> мячиков</button>
+    </div>
+
+    <div class="upgrade-group">
+      <h3>Авто-мячики</h3>
+      <button class="btn" id="autoBall1">+0.5/сек — <span id="auto1Cost">100</span> мячиков</button>
+      <button class="btn" id="autoBall2">+1.5/сек — <span id="auto2Cost">500</span> мячиков</button>
+    </div>
+
+    <div class="upgrade-group">
+      <h3>Эффекты</h3>
+      <button class="btn" id="particleEffect">Яркие частицы — <span id="particleCost">150</span> мячиков</button>
+    </div>
+  </div>
+
+  <script src="https://sdk.yandex.ru/games/v1/sdk.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
